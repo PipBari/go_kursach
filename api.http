@@ -1,0 +1,86 @@
+@baseUrl = http://localhost:8085
+
+### Health check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### List production lines
+GET {{baseUrl}}/api/v1/production-lines
+Accept: application/json
+
+### List cars
+GET {{baseUrl}}/api/v1/cars
+Accept: application/json
+
+### Create car
+# @name createCar
+POST {{baseUrl}}/api/v1/cars
+Content-Type: application/json
+Accept: application/json
+
+{
+  "production_line_id": 1,
+  "model": "Toyota Camry",
+  "body_type": "sedan",
+  "engine_type": "2.5 hybrid",
+  "color": "white pearl",
+  "manufacture_year": 2026,
+  "vin": "JTDBR32E260001001",
+  "status": "assembled"
+}
+
+### Get created car by ID
+GET {{baseUrl}}/api/v1/cars/{{createCar.response.body.$.id}}
+Accept: application/json
+
+### List cars with search filter
+GET {{baseUrl}}/api/v1/cars?search=Camry&limit=10
+Accept: application/json
+
+### Update created car
+PUT {{baseUrl}}/api/v1/cars/{{createCar.response.body.$.id}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "color": "metallic silver",
+  "status": "quality_control"
+}
+
+### Validation error: model is required
+POST {{baseUrl}}/api/v1/cars
+Content-Type: application/json
+Accept: application/json
+
+{
+  "production_line_id": 1,
+  "body_type": "sedan",
+  "engine_type": "2.5 hybrid",
+  "color": "black",
+  "manufacture_year": 2026,
+  "vin": "JTDBR32E260001002"
+}
+
+### Duplicate VIN error
+POST {{baseUrl}}/api/v1/cars
+Content-Type: application/json
+Accept: application/json
+
+{
+  "production_line_id": 1,
+  "model": "Toyota Camry",
+  "body_type": "sedan",
+  "engine_type": "2.5 hybrid",
+  "color": "white pearl",
+  "manufacture_year": 2026,
+  "vin": "JTDBR32E260001001",
+  "status": "assembled"
+}
+
+### Delete created car
+DELETE {{baseUrl}}/api/v1/cars/{{createCar.response.body.$.id}}
+Accept: application/json
+
+### Get deleted car
+GET {{baseUrl}}/api/v1/cars/{{createCar.response.body.$.id}}
+Accept: application/json
